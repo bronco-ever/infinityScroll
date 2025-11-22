@@ -12,7 +12,6 @@ const apiKey = 'ZgBwMXKgk-iSJ56kaazduC7T7ErSfSmV3W-hI9xS49Q';
 const apiUrl = `https://api.unsplash.com/photos/random/?client_id=${apiKey}&orientation=landscape&count=${count}`;
 
 // Check if all images were loaded
-
 function imageLoaded() {
   // console.log('image loaded');
   imagesLoaded++;
