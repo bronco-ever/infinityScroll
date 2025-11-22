@@ -1,12 +1,28 @@
 const imageContainer = document.getElementById('image-container');
 const loader = document.getElementById('loader');
 
+let ready = false;
+let imagesLoaded = 0;
+let totalImages = 0;
 let photosArray = [];
 
 // Unsplash API
 const count = 10;
 const apiKey = 'ZgBwMXKgk-iSJ56kaazduC7T7ErSfSmV3W-hI9xS49Q';
 const apiUrl = `https://api.unsplash.com/photos/random/?client_id=${apiKey}&orientation=landscape&count=${count}`;
+
+// Check if all images were loaded
+
+function imageLoaded() {
+  // console.log('image loaded');
+  imagesLoaded++;
+  if (imagesLoaded === totalImages) {
+    ready = true;
+    loader.hidden = true;
+    // console.log('ready = ', ready);
+  }
+}
+
 
 // Function to set attributes
 function setAttributes(element, attributes) {
@@ -17,6 +33,10 @@ function setAttributes(element, attributes) {
 
 // Create elements for links & photos, Add to DOM
 function displayPhotos() {
+  imagesLoaded = 0;
+  totalImages = photosArray.length;
+  // console.log('total images: ', totalImages);
+
   photosArray.forEach((photo) => {
     // Create <a> to link to Unsplash
     const item = document.createElement('a');
@@ -36,6 +56,10 @@ function displayPhotos() {
       alt: photo.alt_description,
       title: photo.alt_description,
     });
+
+    // Event Listener, check when each is finished loading
+    img.addEventListener('load', imageLoaded);
+
     // Put img inside the <a>, then put both inside imageContainer Element
     item.appendChild(img);
     imageContainer.appendChild(item);
@@ -51,6 +75,15 @@ async function getPhotos() {
     }
     catch (error) {}
 }
+
+// Check to see if scrolling near bottom of page, Load more photos
+window.addEventListener('scroll', () => {
+  if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 1000 && ready) {
+    ready = false;
+    getPhotos();
+    // console.log('load more');
+  }
+});
 
 // On load
 getPhotos();
